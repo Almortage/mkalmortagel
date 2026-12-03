@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="المرتجل للدعاية والإعلان - خدمات التصميم والطباعة والهوية البصرية وإدارة طلبات العملاء.">
+  <meta name="theme-color" content="#071a33">
+  <title>المرتجل للدعاية والإعلان</title>
+  <style>
+    :root {
+      --navy: #071a33;
+      --navy-2: #0d2a4d;
+      --gold: #d9ad55;
+      --gold-light: #f3d99d;
+      --ink: #172337;
+      --muted: #667085;
+      --paper: #f5f7fb;
+      --white: #fff;
+      --line: #e6eaf0;
+      --shadow: 0 18px 50px rgba(7, 26, 51, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.8;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
+    .topbar { background: #041225; color: #dbe5f1; font-size: 13px; padding: 7px 0; }
+    .topbar-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(7, 26, 51, .96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(243, 217, 157, .2);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--white); font-weight: 800; }
+    .brand-mark {
+      width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px;
+      color: var(--gold-light); border: 1px solid var(--gold); font-size: 23px;
+      background: linear-gradient(145deg, #17375e, #061326); box-shadow: 0 5px 18px #0003;
+    }
+    .brand small { display: block; color: #bdc9d8; font-size: 11px; font-weight: 400; letter-spacing: .4px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; color: #e8edf5; font-size: 14px; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-actions { display: flex; gap: 9px; align-items: center; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      padding: 11px 19px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: 1px solid transparent; transition: .2s ease; cursor: pointer;
+    }
+    .btn-gold { color: #1a2432; background: linear-gradient(135deg, var(--gold-light), var(--gold)); }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 9px 22px #d9ad5540; }
+    .btn-outline { color: var(--white); border-color: #718096; background: transparent; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+    .hero {
+      overflow: hidden; position: relative; color: var(--white);
+      background: radial-gradient(circle at 12% 20%, #1b4773 0, transparent 30%),
+                  radial-gradient(circle at 90% 80%, #15385e 0, transparent 28%),
+                  linear-gradient(125deg, #061326, #0b2545 58%, #071a33);
+      padding: 92px 0 100px;
+    }
+    .hero:before, .hero:after { content: ""; position: absolute; border: 1px solid #d9ad5528; border-radius: 50%; pointer-events: none; }
+    .hero:before { width: 440px; height: 440px; left: -170px; top: -210px; }
+    .hero:after { width: 300px; height: 300px; right: -140px; bottom: -180px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; position: relative; z-index: 1; }
+    .eyebrow { color: var(--gold-light); font-weight: 700; font-size: 14px; letter-spacing: .4px; }
+    h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.3; margin: 14px 0 18px; }
+    h1 span { color: var(--gold-light); }
+    .hero p { max-width: 650px; color: #d2dce8; font-size: 17px; margin: 0 0 28px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-card {
+      border: 1px solid #d9ad5560; border-radius: 24px; padding: 30px;
+      background: linear-gradient(145deg, #ffffff14, #ffffff05); box-shadow: 0 25px 70px #0004;
+      text-align: center;
+    }
+    .hero-symbol { width: 112px; height: 112px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 32px; font-size: 54px; color: var(--gold-light); border: 1px solid var(--gold); background: #071a33; }
+    .hero-card h2 { color: var(--gold-light); margin: 0 0 8px; font-size: 22px; }
+    .hero-card p { font-size: 14px; margin: 0; }
+    .trust-strip { margin-top: -28px; position: relative; z-index: 2; }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .trust-item { background: var(--white); border: 1px solid var(--line); border-radius: 15px; padding: 17px; box-shadow: var(--shadow); text-align: center; }
+    .trust-item strong { display: block; color: var(--navy); font-size: 17px; }
+    .trust-item span { color: var(--muted); font-size: 12px; }
+    section { padding: 76px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 35px; }
+    .section-head .eyebrow { color: #9a702b; }
+    .section-head h2 { color: var(--navy); font-size: clamp(26px, 3vw, 36px); margin: 7px 0 8px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service {
+      background: var(--white); border: 1px solid var(--line); border-radius: 18px;
+      padding: 25px; box-shadow: 0 8px 28px #071a3309; transition: .2s ease;
+    }
+    .service:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #d9ad5580; }
+    .service-icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 15px; background: #f7f0e2; color: #936b28; font-size: 25px; margin-bottom: 14px; }
+    .service h3 { color: var(--navy); margin: 0 0 7px; font-size: 19px; }
+    .service p { color: var(--muted); font-size: 14px; margin: 0; }
+    .how { background: #edf1f7; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { background: var(--white); border-radius: 16px; padding: 23px; border: 1px solid var(--line); }
+    .step-num { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: var(--gold-light); font-weight: 800; margin-bottom: 12px; }
+    .step h3 { color: var(--navy); margin: 0 0 5px; font-size: 17px; }
+    .step p { color: var(--muted); font-size: 14px; margin: 0; }
+    .cta { padding: 0 0 76px; background: #edf1f7; }
+    .cta-box { border-radius: 22px; padding: 38px; display: flex; align-items: center; justify-content: space-between; gap: 25px; color: var(--white); background: linear-gradient(115deg, #071a33, #12375e); border: 1px solid #d9ad5560; }
+    .cta-box h2 { margin: 0 0 5px; font-size: 27px; }
+    .cta-box p { color: #d2dce8; margin: 0; }
+    footer { background: #041225; color: #dce5ef; padding: 35px 0 20px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    footer p { color: #9eacbd; font-size: 13px; margin: 7px 0 0; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .copyright { border-top: 1px solid #ffffff18; margin-top: 24px; padding-top: 15px; text-align: center; color: #8292a6; font-size: 12px; }
+    .whatsapp {
+      position: fixed; left: 18px; bottom: 18px; z-index: 20; width: 58px; height: 58px;
+      display: grid; place-items: center; border-radius: 50%; background: #1fae61; color: white;
+      font-size: 27px; box-shadow: 0 8px 24px #0003; border: 3px solid white;
+    }
+    .whatsapp:hover { transform: scale(1.06); }
+    @media (max-width: 850px) {
+      .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-card { max-width: 420px; }
+      .services { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .topbar-inner { justify-content: center; text-align: center; }
+      .nav { min-height: 68px; }
+      .brand { font-size: 14px; }
+      .brand-mark { width: 40px; height: 40px; }
+      .nav-actions .btn { padding: 9px 11px; font-size: 12px; }
+      .hero { padding: 65px 0 75px; }
+      .hero p { font-size: 15px; }
+      .trust-grid, .services { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      .cta-box { padding: 25px; align-items: flex-start; flex-direction: column; }
+      .cta-box h2 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>المرتجل للدعاية والإعلان</span>
+      <span>للاستفسار والطلبات: 01557303088</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="المرتجل للدعاية والإعلان - الرئيسية">
+        <span class="brand-mark">م</span>
+        <span>المرتجل للدعاية والإعلان<small>أفكارك تستحق أن تُرى</small></span>
+      </a>
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="#home">الرئيسية</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#how">كيف نعمل؟</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="login.php">دخول</a>
+        <a class="btn btn-gold" href="register.php">إنشاء حساب</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">إبداع • جودة • التزام</div>
+          <h1>نحوّل أفكارك إلى <span>تصميمات تلفت الانتباه</span></h1>
+          <p>في المرتجل للدعاية والإعلان نقدم حلولًا إبداعية تساعدك على إبراز مشروعك وهويتك، من التصميمات الإعلانية إلى تجهيز طلبات الطباعة والمواد الدعائية، مع متابعة طلبك خطوة بخطوة.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-gold" href="register.php">ابدأ طلبك الآن ←</a>
+            <a class="btn btn-outline" href="#services">اكتشف خدماتنا</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-symbol">✦</div>
+          <h2>المرتجل</h2>
+          <p>مساحة إبداعية تجمع الفكرة والتصميم والتنفيذ في تجربة واضحة وسهلة لعملائنا.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container trust-strip">
+      <div class="trust-grid">
+        <div class="trust-item"><strong>تصميمات مبتكرة</strong><span>أفكار بصرية تناسب هويتك</span></div>
+        <div class="trust-item"><strong>متابعة للطلبات</strong><span>تابع حالة طلبك من حسابك</span></div>
+        <div class="trust-item"><strong>تواصل مباشر</strong><span>نحن قريبون للرد على استفساراتك</span></div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">ماذا نقدم؟</div>
+          <h2>خدماتنا الإعلانية</h2>
+          <p>اختر الخدمة المناسبة، وأرسل تفاصيل فكرتك من خلال حسابك لتبدأ متابعة الطلب.</p>
+        </div>
+        <div class="services">
+          <article class="service"><div class="service-icon">▧</div><h3>التصميم الجرافيكي</h3><p>تصميم بوسترات وإعلانات ومنشورات رقمية بمظهر احترافي يناسب نشاطك.</p></article>
+          <article class="service"><div class="service-icon">◈</div><h3>الهويات والشعارات</h3><p>تصميم شعارات وهويات بصرية تساعد علامتك التجارية على التميز.</p></article>
+          <article class="service"><div class="service-icon">▤</div><h3>المطبوعات</h3><p>تجهيز تصميمات الكروت الشخصية والفلاير والبروشورات والمطبوعات المختلفة.</p></article>
+          <article class="service"><div class="service-icon">▶</div><h3>المونتاج والمحتوى المرئي</h3><p>إعداد محتوى مرئي ومقاطع دعائية وفق تفاصيل واحتياجات المشروع.</p></article>
+          <article class="service"><div class="service-icon">◎</div><h3>إعلانات السوشيال ميديا</h3><p>تصميم مواد إعلانية مناسبة للنشر على منصات التواصل الاجتماعي.</p></article>
+          <article class="service"><div class="service-icon">✧</div><h3>طلبات خاصة</h3><p>لديك فكرة مختلفة؟ أرسل وصفها وسنراجع معك إمكانية تنفيذها.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">خطوات بسيطة</div>
+          <h2>كيف تطلب خدمتك؟</h2>
+          <p>من إرسال الفكرة إلى متابعة التنفيذ، صممنا تجربة سهلة وواضحة.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-num">1</div><h3>أنشئ حسابك</h3><p>سجل بياناتك لتتمكن من إرسال الطلبات والرجوع إليها في أي وقت.</p></article>
+          <article class="step"><div class="step-num">2</div><h3>اختر الخدمة واكتب التفاصيل</h3><p>حدد الخدمة المطلوبة وأضف وصفًا واضحًا، ويمكنك إرفاق ملف مرجعي.</p></article>
+          <article class="step"><div class="step-num">3</div><h3>تابع حالة الطلب</h3><p>ادخل إلى لوحة العميل لمتابعة آخر تحديثات الطلب والتواصل بشأنه.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div><h2>جاهز لتحويل فكرتك إلى واقع؟</h2><p>ابدأ طلبك الآن أو تواصل معنا عبر واتساب للاستفسار.</p></div>
+          <div class="hero-buttons">
+            <a class="btn btn-gold" href="register.php">إنشاء حساب وطلب خدمة</a>
+            <a class="btn btn-outline" href="https://wa.me/201557303088" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div><strong>المرتجل للدعاية والإعلان</strong><p>أفكارك تستحق أن تُرى.</p></div>
+        <div class="footer-links"><a href="#home">الرئيسية</a><a href="#services">خدماتنا</a><a href="login.php">دخول العملاء</a><a href="register.php">إنشاء حساب</a></div>
+      </div>
+      <div class="copyright">© <span id="year">2026</span> المرتجل للدعاية والإعلان. جميع الحقوق محفوظة.</div>
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/201557303088" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب">☏</a>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
