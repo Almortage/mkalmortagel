@@ -1,0 +1,9 @@
+<?php
+require_once __DIR__.'/../includes/bootstrap.php';require_admin();
+$stats=[];$stats['all']=(int)db()->query("SELECT COUNT(*) FROM orders")->fetchColumn();$stats['new']=(int)db()->query("SELECT COUNT(*) FROM orders WHERE status='new'")->fetchColumn();$stats['customers']=(int)db()->query("SELECT COUNT(*) FROM users WHERE role='customer'")->fetchColumn();$stats['services']=(int)db()->query("SELECT COUNT(*) FROM services")->fetchColumn();
+$orders=db()->query("SELECT o.id,o.status,o.created_at,u.name customer,s.name service_name FROM orders o JOIN users u ON u.id=o.user_id JOIN services s ON s.id=o.service_id ORDER BY o.created_at DESC LIMIT 12")->fetchAll();
+$page_title='لوحة الإدارة';require __DIR__.'/../includes/header.php';?>
+<h1 class="section-title">لوحة تحكم المدير</h1><div class="stats"><div class="stat"><b><?= $stats['all'] ?></b>إجمالي الطلبات</div><div class="stat"><b><?= $stats['new'] ?></b>طلبات جديدة</div><div class="stat"><b><?= $stats['customers'] ?></b>العملاء</div><div class="stat"><b><?= $stats['services'] ?></b>الخدمات</div></div>
+<h2 class="section-title">إدارة المنصة</h2><div class="actions"><a class="btn" href="orders.php">إدارة الطلبات</a><a class="btn dark" href="services.php">إدارة الخدمات</a></div>
+<h2 class="section-title">أحدث الطلبات</h2><div class="table-wrap"><table><thead><tr><th>رقم</th><th>العميل</th><th>الخدمة</th><th>الحالة</th><th>التاريخ</th><th></th></tr></thead><tbody><?php foreach($orders as $o): ?><tr><td>#<?= (int)$o['id'] ?></td><td><?= e($o['customer']) ?></td><td><?= e($o['service_name']) ?></td><td><?= e(status_label($o['status'])) ?></td><td><?= e($o['created_at']) ?></td><td><a href="orders.php?id=<?= (int)$o['id'] ?>">عرض</a></td></tr><?php endforeach; ?></tbody></table></div>
+<?php require __DIR__.'/../includes/footer.php'; ?>

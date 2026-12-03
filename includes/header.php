@@ -1,0 +1,4 @@
+<?php $user=current_user(); ?>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= e($page_title ?? APP_NAME) ?></title><link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><div class="wrap nav"><a class="brand" href="index.php"><span class="mark">م</span><span>المرتجل<small>للدعاية والإعلان</small></span></a><nav><a href="index.php">الرئيسية</a><a href="index.php#services">الخدمات</a><?php if($user): ?><a href="dashboard.php">لوحة حسابي</a><?php if($user['role']==='admin'): ?><a href="admin/index.php">الإدارة</a><?php endif; ?><a href="logout.php">خروج</a><?php else: ?><a href="login.php">دخول</a><a href="register.php">إنشاء حساب</a><?php endif; ?></nav></div></header><main class="wrap">
+<?php show_flash(); ?>

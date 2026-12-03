@@ -1,0 +1,1 @@
+</main><footer><div class="wrap foot"><b>المرتجل للدعاية والإعلان</b><span>إبداع يلفت الأنظار ويصنع الفرق</span><a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener">تواصل عبر واتساب: 01557303088</a></div></footer><a class="wa" href="<?= e(wa_link()) ?>" target="_blank" rel="noopener">واتساب</a><script src="assets/app.js"></script></body></html>
